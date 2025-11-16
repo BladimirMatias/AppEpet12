@@ -1,50 +1,91 @@
-# Welcome to your Expo app 👋
+# 🏫 Blog E.P.E.T. N° 12 — App móvil (Expo + React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil para la E.P.E.T. N° 12. Centraliza novedades, horarios, normativas y comunicaciones institucionales con navegación nativa y diseño optimizado para teléfonos.
 
-## Get started
+---
 
-1. Install dependencies
+## 🚀 Stack técnico
 
-   ```bash
-   npm install
-   ```
+- Expo + React Native: runtime y UI nativa.
+- Expo Router: enrutamiento por archivos (`app/`) con `Redirect`, grupos y `_layout`.
+- Expo Web Browser + Linking: apertura de videos y enlaces externos (Blogger, Drive).
+- StyleSheet + SafeArea: estilos convertidos desde CSS a estilos nativos.
+- EAS Build: generación de APK/AAB para distribución.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🖼️ Contenido y medios
 
-In the output, you'll find options to open the app in a
+- Inicio obtiene lista de posts y, cuando hace falta, datos de detalle para normalizar imágenes y videos.
+- Detalle (`post-detalle.jsx`):
+   - Limpieza de HTML (elimina tags, decodifica entidades como `&nbsp;`).
+   - Manejo de imagen principal (`resizeMode: contain`).
+   - Botón “Ver video” abre en navegador.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🛠️ Desarrollo local
 
-## Get a fresh project
+1) Instalar dependencias
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```powershell
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2) Ejecutar en modo desarrollo
 
-## Learn more
+```powershell
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3) Vista previa “producción” (sin dev tools y minificada)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```powershell
+npx expo start --no-dev --minify
+```
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## 📦 Builds (APK/AAB) con EAS
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+1) Configurar EAS
+
+```powershell
+npm i -g eas-cli
+eas login
+eas build:configure
+```
+
+2) APK de prueba (instalable en dispositivo)
+
+```powershell
+eas build -p android --profile preview
+```
+
+3) Producción (AAB para Play Store)
+
+```powershell
+eas build -p android --profile production
+```
+
+4) Envío a Play Console (opcional)
+
+```powershell
+eas submit -p android
+```
+
+---
+
+## 🧰 Troubleshooting
+
+- Imagen no se ve: preferir tamaños fijos o calcular ancho de pantalla; usar `resizeMode: 'contain'`.
+- Texto con `&nbsp;` u otros: ya se decodifica en `post-detalle.jsx`; replicar si se necesita en otras vistas.
+- Pantalla en blanco: verificar `app/index.jsx` y `_layout.jsx` del grupo `(tabs)`.
+- `expo-doctor` para diagnóstico general.
+
+---
+
+## 📄 Licencia
+
+Proyecto interno de la E.P.E.T. N° 12.
+Programador: Bladimir Matias Parra

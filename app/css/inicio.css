@@ -1,0 +1,152 @@
+/* Body and Main Container */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  background-color: #f3f4f6;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+  width: 100vw;
+  box-sizing: border-box;
+}
+
+.loaders-css {
+  display: block; /* Ensure the loader is treated as a block element */
+  margin: 0 auto; /* Center horizontally */
+  transform: scale(1.5); /* Increase the size of the loader */
+}
+
+.container {
+  min-height: 100vh;
+  padding-top: 140px; /* Adjusted padding to ensure content is not hidden under the header */
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Ensure proper spacing */
+  background-color: #118799;
+  padding: 26px;
+  position: fixed; /* Make the header fixed at the top */
+  top: 0;
+  left: 0;
+  width: 100vw; /* Use viewport width to avoid overflow */
+  max-width: 100vw;
+  z-index: 1000; /* Ensure it stays above other elements */
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.menu-icon {
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+}
+
+.header-text-container {
+  flex: 1;
+  text-align: center;
+  margin: 0 16px;
+}
+
+.header-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: white;
+  margin: 0;
+}
+
+.header-subtitle {
+  font-size: 12px;
+  color: white;
+  margin: 0;
+}
+
+.logo {
+  height: 110px;
+  width: 110px;
+  object-fit: contain;
+  max-width: 100%;
+}
+
+/* Post Cards */
+.posts-container {
+  padding: 16px;
+}
+
+.post-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.post-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #118799;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+
+.post-content {
+  font-size: 14px;
+  color: #333;
+}
+
+.post-date {
+  font-size: 12px;
+  color: #666;
+  margin-top: 8px;
+}
+
+/* Loading State */
+.loading-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Full viewport height */
+  font-size: 18px; /* Slightly larger text */
+  color: #555;
+  margin: 0; /* Remove any margin that might push it */
+  text-align: center; /* Ensure text is centered */
+}
+
+/* Menu Styles */
+.menu {
+  position: absolute;
+  top: 100px; /* Below the header */
+  left: 0;
+  width: 200px;
+  max-width: 90vw;
+  background-color: #118799;
+  color: white;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 0 0 8px 8px;
+  z-index: 1000;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  padding: 18px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu li:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
